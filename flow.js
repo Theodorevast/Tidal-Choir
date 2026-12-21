@@ -52,17 +52,25 @@ window.addEventListener('wheel',()=>move?.kill(),{passive:true})
 window.addEventListener('touchstart',()=>move?.kill(),{passive:true})
 reduced.addEventListener('change',layout)
 layout()
-let group=0,offset={x:0},target=0
-const mod=n=>((n%4)+4)%4
+let offset={x:0},target=0
+const gallery=plates.flatMap(a=>{
+ const img=a.firstElementChild
+ if(!a.dataset.still)return [img]
+ const still=new Image()
+ still.src=a.dataset.still
+ still.alt=a.dataset.label
+ return [img,still]
+})
+const mod=n=>((n%gallery.length)+gallery.length)%gallery.length
 function render(){
  Array.from(strip.children).forEach((img,i)=>{
-  const d=mod(i-offset.x+2)-2
+  const d=mod(i-offset.x+gallery.length/2)-gallery.length/2
   img.style.transform='translate3d('+d*108+'%,0,0)'
   img.style.opacity=Math.max(.34,1-Math.abs(d)*.66)
  })
- const i=group+mod(Math.round(offset.x))
- zoom.querySelector('output').value=plates[i].querySelector('img').alt
- zoom.querySelector('a').href=plates[i].href
+ const i=mod(Math.round(offset.x))
+ zoom.querySelector('output').value=gallery[i].alt
+ zoom.querySelector('a').href=gallery[i].src
 }
 function slide(n){
  target=n
@@ -71,9 +79,9 @@ function slide(n){
 plates.forEach((a,i)=>a.onclick=e=>{
  if(e.ctrlKey||e.metaKey)return
  e.preventDefault()
- group=i-i%4
- strip.replaceChildren(...plates.slice(group,group+4).map(p=>p.firstElementChild.cloneNode()))
- gsap.killTweensOf(offset);offset.x=target=i%4
+
+ strip.replaceChildren(...gallery.map(img=>img.cloneNode()))
+ gsap.killTweensOf(offset);offset.x=target=gallery.indexOf(a.firstElementChild)
  zoom.showModal();render()
 })
 drag(strip,()=>offset.x,n=>{gsap.killTweensOf(offset);offset.x=n;render()},slide,()=>strip.clientWidth*.78)
@@ -91,4 +99,5 @@ window.addEventListener('scroll',()=>{
   if(active&&!move?.isActive()&&scrollY>=article.offsetTop&&Math.abs(page-Math.round(page))>.003)go(Math.round(page))
  },440)
 },{passive:true})
+
 
