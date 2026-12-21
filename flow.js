@@ -45,7 +45,7 @@ function drag(el,read,update,end,step){
  el.ondragstart=()=>false
 }
 drag(track,()=>page,n=>{if(active)scrollTo(0,article.offsetTop+clamp(n)*range/7)},go,()=>innerWidth)
-port.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(Math.round(page)+(i?1:-1)))
+port.querySelectorAll('.steps button').forEach((b,i)=>b.onclick=()=>go(Math.round(page)+(i?1:-1)))
 window.addEventListener('scroll',paint,{passive:true})
 window.addEventListener('resize',layout)
 window.addEventListener('wheel',()=>move?.kill(),{passive:true})
@@ -91,3 +91,4 @@ window.addEventListener('scroll',()=>{
   if(active&&!move?.isActive()&&scrollY>=article.offsetTop&&Math.abs(page-Math.round(page))>.003)go(Math.round(page))
  },440)
 },{passive:true})
+
