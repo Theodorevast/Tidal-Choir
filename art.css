@@ -1,0 +1,62 @@
+/* The light falls through a break in the nave. */
+:root{--ivory:#efeade;--copper:#d4b684;--ice:#a6d5d3;--serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+body{background:#020709;color:var(--ivory);font-family:"Helvetica Neue",Arial,sans-serif}
+::selection{background:#b9d7ce;color:#031319}
+.stage .atmosphere{
+ background:
+ radial-gradient(ellipse at 52% -14%,#c1ede78a 0,transparent 29%),
+ conic-gradient(from 155deg at 54% -12%,transparent 0deg,#94e3df0c 13deg,transparent 15deg,#99e6e315 24deg,transparent 31deg,#afffff09 40deg,transparent 42deg),
+ radial-gradient(ellipse at 53% 29%,#19444c 0%,#0c242b 32%,#041014 59%,#020709 82%);
+}
+.atmosphere:before,.atmosphere:after{position:absolute;inset:0;content:"";pointer-events:none}
+.atmosphere:before{background:radial-gradient(ellipse at 50% 37%,transparent 20%,#00030650 70%,#010305af 100%)}
+.atmosphere:after{opacity:.25;background-image:radial-gradient(circle at 24% 13%,#cdf9fa 0.45px,transparent 1px),radial-gradient(circle at 67% 80%,#ffdfad 0.65px,transparent 1.45px),radial-gradient(circle at 81% 27%,#c7f1ec 0.6px,transparent 1px);background-size:209px 181px,337px 287px,147px 277px;animation:drift 25s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:12px -48px,24px -81px,11px -58px}}
+.stage h1.word{font-family:var(--serif);font-weight:400;letter-spacing:-.063em;line-height:1;color:#b7d8cd33;background-image:linear-gradient(171deg,#91b2aa60,#6eafa62e 61%,#c1e6dc08);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header .brand,.card span{font-family:var(--serif);font-weight:400;letter-spacing:.13em;text-transform:uppercase}
+.scene .copy .eyebrow{color:var(--copper);font:500 11px/1.4 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.copy .eyebrow:before{display:inline-block;content:"";width:24px;height:1px;background:currentColor;vertical-align:middle;margin-right:13px}
+.scene .copy h2{font-family:var(--serif);font-weight:400;letter-spacing:-.04em;line-height:1.04;text-wrap:balance;text-shadow:0 2px 24px #01050799}
+.copy .actions :is(a,button),.tools :is(a,button){font-family:Arial,sans-serif;letter-spacing:.04em;transition:color .25s, border-color .25s,background-color .25s}
+.copy .actions :is(a,button):hover,.tools :is(a,button):hover{color:#ffe4b7;border-color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:5px}
+.card{isolation:isolate}
+.card img{filter:grayscale(.62) contrast(1.12);transition:transform .8s cubic-bezier(.17,.7,.3,1),filter .55s}
+.card:is(:hover,:focus-visible) img{transform:scale(1.045);filter:none}
+@media(prefers-reduced-motion:reduce){.atmosphere:after{animation:none}.card img{transition:none}}
+
+#turn,#duel{background:radial-gradient(ellipse 65% 45% at 18% 81%,rgba(1,8,11,.95),transparent)}
+@media(max-width:700px){#turn,#duel{background:linear-gradient(transparent 37%,rgba(1,8,11,.92) 83%)}.tools{gap:10px}header .brand{font-size:11px;letter-spacing:.06em}}
+@font-face{font-family:Cinzel;src:url(vendor/cinzel.woff2)}@font-face{font-family:Manrope;src:url(vendor/manrope.woff2)}
+main{height:400vh}
+body{font-family:Manrope,Arial,sans-serif}
+.stage h1.word{font:400 min(11.8vw,18vh)/1 Cinzel;letter-spacing:.035em;top:23%;color:white;background:none;-webkit-text-fill-color:white;text-transform:uppercase;text-shadow:0 3px 24px #000a10dc}
+header .brand,.card span{font-family:Cinzel;letter-spacing:.09em}
+header .brand{font-size:13px}
+aside{position:absolute;right:4.6%;bottom:12%;text-align:right;font-size:13px;line-height:2;letter-spacing:.035em;color:#c7dedf}
+.copy .actions button{padding:11px 19px;border:1px solid #a2c6c380;color:white}
+.actions button:hover{background:#ffffff15}
+article{max-width:50rem;padding-top:3rem;font-size:18px}
+article nav{z-index:3;justify-content:space-between;border-bottom:1px solid #254047}
+article section{padding-top:14vh}
+article small,article strong,article h3{color:#d5b57b}
+article h2{font-family:var(--serif);margin:.32em 0 .66em}
+article img{width:100%}
+article p{color:#d0deda}
+article .item{border-left:1px solid #826d47;padding-left:1rem}
+.row{display:grid;grid-template-columns:32% auto;padding:1rem 0;border-bottom:1px solid #28444a}
+@media(max-width:700px){.stage h1.word{font-size:12vw;top:19%}aside{font-size:10px;bottom:auto;top:25%;text-align:center;width:100%;right:0}header .brand{font-size:10px}.tools{font-size:11px}.copy .actions button{padding:9px 12px}article{font-size:16px}.card span{font-size:15px}.scene .copy h2{font-size:30px}}
+.card:nth-child(3) img{object-position:62% center}.card img{height:clamp(220px,36vh,410px)}@media(max-width:700px){.card img{height:21vh}.rail button{min-width:32px;min-height:42px}.rail{gap:4px}}
+.folio{width:min(89vw,1120px);position:relative;left:50%;transform:translateX(-50%);scroll-margin-top:60px}
+.folio p{max-width:65ch}
+.folio h3{margin-top:3rem}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2vw}
+.folio .plate,.folio button{display:block;text-align:left;text-decoration:none;width:100%;margin:1.3rem 0;color:#e6e6d8}
+.folio img{display:block;width:100%;height:auto;background:#031013}
+.folio button img{aspect-ratio:16/9;object-fit:cover}
+.folio span{display:block;font:500 14px/1.5 Manrope,Arial;padding:12px 0;border-bottom:1px solid #305053}
+.folio :is(button,a):hover span{color:#f5cb87;border-color:currentColor}
+.folio summary{cursor:pointer;color:#dfbf8d;padding:1rem 0}
+#zoom img{display:block;width:100%;max-height:76vh;object-fit:contain}
+#zoom a{color:#bde7df}
+@media(max-width:650px){.plates{grid-template-columns:1fr}article nav{gap:8px;font-size:12px}.folio{width:89vw}}
